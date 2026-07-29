@@ -8,12 +8,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const currentPath = window.location.pathname;
     const isLoggedIn = localStorage.getItem('admin_logged_in');
 
-    if (currentPath.includes('upload.html') && !isLoggedIn) {
-        window.location.href = 'index.html';
+    if (currentPath.includes('upload') && !isLoggedIn) {
+        window.location.href = './';
     }
 
-    if (currentPath.includes('index.html') && isLoggedIn) {
-        window.location.href = 'upload.html';
+    if ((currentPath.endsWith('/admin/') || currentPath.endsWith('/admin') || currentPath.includes('index')) && isLoggedIn) {
+        window.location.href = 'upload';
         return;
     }
 
@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 if (result.status === 'success') {
                     localStorage.setItem('admin_logged_in', 'true');
-                    window.location.href = 'upload.html';
+                    window.location.href = 'upload';
                 } else {
                     errorMsg.textContent = result.message || 'Username atau password salah!';
                     btn.disabled = false;
@@ -317,7 +317,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (logoutBtn) {
         logoutBtn.addEventListener('click', () => {
             localStorage.removeItem('admin_logged_in');
-            window.location.href = 'index.html';
+            window.location.href = './';
         });
     }
 
